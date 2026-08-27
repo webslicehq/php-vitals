@@ -1,69 +1,110 @@
 <?php
 
+if (!defined('ABSPATH')) {
+	exit;
+}
+
 class PHPVitals_Ajax
 {
 	private float $start_time;
+
+	/**
+	 * Unslashed POST snapshot, populated after nonce verification.
+	 *
+	 * @var array<string, mixed>
+	 */
+	private array $request = [];
 
 	public function __construct()
 	{
 		add_action('wp_ajax_phpvitals_run_benchmark', [$this, 'phpvitals_run_benchmark']);
 		add_action('wp_ajax_phpvitals_save_results', [$this, 'phpvitals_save_results']);
-
 		add_action('wp_ajax_phpvitals_get_grades', [$this, 'phpvitals_get_grades']);
 		add_action('wp_ajax_phpvitals_save_hosting_info', [$this, 'phpvitals_save_hosting_info']);
 	}
 
-	public function start_timer()
+	private function verify_ajax_request(): void
+	{
+		check_ajax_referer('phpvitals_nonce', 'nonce');
+
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(['message' => __('Insufficient permissions', 'php-vitals')], 403);
+		}
+
+		// Safe: nonce verified above in this same function (WPCS NonceVerification).
+		$this->request = wp_unslash($_POST);
+	}
+
+	/**
+	 * Read a value from the verified request snapshot.
+	 *
+	 * @param string                          $key     POST parameter name.
+	 * @param mixed                           $default Default when missing.
+	 * @param 'text'|'textarea'|'int'|'float' $type    Sanitization type.
+	 * @return mixed
+	 */
+	private function get_post_param(string $key, $default = '', string $type = 'text')
+	{
+		if (!array_key_exists($key, $this->request)) {
+			return $default;
+		}
+
+		$value = $this->request[$key];
+
+		switch ($type) {
+			case 'int':
+				return absint($value);
+
+			case 'float':
+				return (float) sanitize_text_field((string) $value);
+
+			case 'textarea':
+				return sanitize_textarea_field((string) $value);
+
+			case 'text':
+			default:
+				return sanitize_text_field((string) $value);
+		}
+	}
+
+	public function start_timer(): void
 	{
 		[$usec, $sec] = explode(' ', microtime());
 		$this->start_time = ((float) $usec + (float) $sec);
 	}
 
-	public function stop_timer()
+	public function stop_timer(): float
 	{
 		[$usec, $sec] = explode(' ', microtime());
-		$time = ((float) $usec + (float) $sec) - $this->start_time;
 
-		return $time;
+		return ((float) $usec + (float) $sec) - $this->start_time;
 	}
 
-	public function phpvitals_run_benchmark()
+	public function phpvitals_run_benchmark(): void
 	{
-		check_admin_referer('phpvitals_nonce', 'nonce');
-		$test_index = isset($_POST['test_index']) ? intval($_POST['test_index']) : 0;
+		$this->verify_ajax_request();
+
+		$test_index = $this->get_post_param('test_index', 0, 'int');
 		$test = PHPVitals_Tests::get_test($test_index);
+
+		if ($test === null) {
+			wp_send_json_error(['message' => __('Failed to load tests from API', 'php-vitals')]);
+
+			return;
+		}
+
 		$iterations = $test['iterations'];
 
 		try {
 			$this->start_timer();
 			for ($i = 0; $i < $iterations; $i++) {
-				try {
-					$test['function']();
-				} catch (Exception $e) {
-					if (strpos($e->getMessage(), 'extension not available') !== false) {
-						wp_send_json_success([
-							'test_name' => $test['name'],
-							'test_index' => $test_index,
-							'category' => $test['category'],
-							'time' => 0,
-							'ops_per_ms' => 0,
-							'iterations' => $iterations,
-							'total_tests' => $test['total_tests'],
-							'skipped' => true,
-							'skip_reason' => $e->getMessage(),
-						]);
-
-						return;
-					}
-
-					throw $e;
-				}
+				$test['function']();
 			}
 			$time = $this->stop_timer();
 
-			$ops_per_ms = $iterations / $time / 1000;
+			$ops_per_ms = $time > 0 ? $iterations / $time / 1000 : 0;
 
-			$test_results = [
+			wp_send_json_success([
 				'test_name' => $test['name'],
 				'test_index' => $test_index,
 				'category' => $test['category'],
@@ -71,24 +112,23 @@ class PHPVitals_Ajax
 				'ops_per_ms' => $ops_per_ms,
 				'iterations' => $iterations,
 				'total_tests' => $test['total_tests'],
-			];
-
-			wp_send_json_success($test_results);
-		} catch (Exception $e) {
+			]);
+		} catch (Throwable $e) {
 			wp_send_json_error([
-				'message' => 'Test failed: ' . $e->getMessage(),
+				'message' => __('Test failed.', 'php-vitals'),
 				'test_name' => $test['name'],
 			]);
 		}
 	}
 
-
-
-	public function phpvitals_get_grades()
+	public function phpvitals_get_grades(): void
 	{
+		$this->verify_ajax_request();
+
 		$response = wp_remote_get(
 			'https://phpvitals.com/api/grades',
 			[
+				'timeout' => 15,
 				'headers' => [
 					'Content-Type' => 'application/json',
 				],
@@ -96,25 +136,41 @@ class PHPVitals_Ajax
 		);
 
 		if (is_wp_error($response)) {
-			wp_send_json_error(['message' => 'Failed to get grades']);
-		} else {
-			$body = json_decode(wp_remote_retrieve_body($response), true);
-			wp_send_json_success($body['data']);
+			wp_send_json_error(['message' => __('Failed to get grades', 'php-vitals')]);
+
+			return;
 		}
+
+		$body = json_decode(wp_remote_retrieve_body($response), true);
+		if (!is_array($body) || !isset($body['data'])) {
+			wp_send_json_error(['message' => __('Invalid grades response', 'php-vitals')]);
+
+			return;
+		}
+
+		wp_send_json_success($body['data']);
 	}
 
-	public function phpvitals_save_results()
+	public function phpvitals_save_results(): void
 	{
-		check_admin_referer('phpvitals_nonce', 'nonce');
+		$this->verify_ajax_request();
 
 		global $wpdb;
 		$table_name = $wpdb->prefix . 'phpvitals_history';
 
-		$total_time = isset($_POST['total_time']) ? floatval($_POST['total_time']) : 0;
-		$base_time = isset($_POST['base_time']) ? floatval($_POST['base_time']) : 0;
-		$ext_time = isset($_POST['ext_time']) ? floatval($_POST['ext_time']) : 0;
-		$grade = isset($_POST['grade']) ? sanitize_text_field(wp_unslash($_POST['grade'])) : '';
-		$output = isset($_POST['output']) ? sanitize_text_field(wp_unslash($_POST['output'])) : '';
+		$total_time = $this->get_post_param('total_time', 0, 'float');
+		$base_time = $this->get_post_param('base_time', 0, 'float');
+		$ext_time = $this->get_post_param('ext_time', 0, 'float');
+		$grade = $this->get_post_param('grade', '', 'text');
+
+		$results_json = '';
+		$output_raw = $this->get_post_param('output', '', 'textarea');
+		if ($output_raw !== '') {
+			$decoded = json_decode($output_raw, true);
+			if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+				$results_json = wp_json_encode($decoded);
+			}
+		}
 
 		$data = [
 			'run_date' => current_time('mysql'),
@@ -126,96 +182,118 @@ class PHPVitals_Ajax
 			'wp_version' => get_bloginfo('version'),
 			'server_software' => isset($_SERVER['SERVER_SOFTWARE']) ? sanitize_text_field(wp_unslash($_SERVER['SERVER_SOFTWARE'])) : '',
 			'memory_limit' => ini_get('memory_limit'),
+			'results' => $results_json !== '' ? $results_json : '[]',
 		];
 
-		$format = [
-			'%s',
-			'%f',
-			'%f',
-			'%f',
-			'%s',
-			'%s',
-			'%s',
-			'%s',
-			'%s',
-		];
+		$format = ['%s', '%f', '%f', '%f', '%s', '%s', '%s', '%s', '%s', '%s'];
 
-		$result = $wpdb->insert($table_name, $data, $format); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin table; no WP API.
+		$result = $wpdb->insert($table_name, $data, $format);
 
-		$data['output'] = json_decode($output);
+		if ($result === false) {
+			wp_send_json_error(['message' => __('Failed to save benchmark results.', 'php-vitals')]);
+		}
+
+		$remote_payload = $data;
+		$remote_payload['output'] = json_decode($results_json ?: '[]');
 
 		if (get_option('phpvitals_terms_accepted')) {
-			if (get_option('phpvitals_hosting_info')) {
-				$hosting_info = json_decode(get_option('phpvitals_hosting_info'));
+			$hosting_info = null;
+			$hosting_raw = get_option('phpvitals_hosting_info');
+			if ($hosting_raw) {
+				$hosting_decoded = json_decode($hosting_raw, true);
+				if (is_array($hosting_decoded)) {
+					$hosting_info = $hosting_decoded;
+				}
 			}
 
-			$response = wp_remote_post(
+			wp_remote_post(
 				'https://phpvitals.com/api/benchmark',
 				[
-					'body' => json_encode([
+					'body' => wp_json_encode([
 						'php_version' => PHP_VERSION,
-						'benchmark_data' => $data,
-						'php_info' => PHP_RELEASE_VERSION,
-						'type' => $hosting_info->hosting_type ?? null,
-						'cost' => $hosting_info->hosting_cost ?? null,
+						'benchmark_data' => $remote_payload,
+						'php_info' => PHP_VERSION,
+						'type' => $hosting_info['hosting_type'] ?? null,
+						'cost' => $hosting_info['hosting_cost'] ?? null,
 						'total_time' => $total_time,
 					]),
 					'headers' => [
 						'Content-Type' => 'application/json',
 					],
+					'timeout' => 15,
 				]
 			);
 		}
 
-		if ($result === false) {
-			wp_send_json_error(['message' => 'Failed to save benchmark results: ' . $wpdb->last_error]);
-		} else {
-			wp_send_json_success(['message' => 'Benchmark results saved successfully']);
-		}
+		wp_send_json_success([
+			'message' => __('Benchmark results saved successfully', 'php-vitals'),
+			'grade' => $grade,
+			'total_time' => $total_time,
+			'run_date' => substr($data['run_date'], 0, 10),
+		]);
 	}
 
-	public function phpvitals_save_hosting_info()
+	public function phpvitals_save_hosting_info(): void
 	{
-		check_admin_referer('phpvitals_nonce', 'nonce');
+		$this->verify_ajax_request();
 
-		if (!current_user_can('manage_options')) {
-			wp_send_json_error('Insufficient permissions');
+		$hosting_type = $this->get_post_param('hosting_type', '', 'text');
+		$hosting_cost = $this->get_post_param('hosting_cost', '', 'text');
+		$accepted = $this->get_post_param('terms_accept', '', 'text');
+		$terms_accepted = ($accepted === 'on');
+
+		$existing_raw = get_option('phpvitals_hosting_info');
+		$existing = $existing_raw ? json_decode($existing_raw, true) : null;
+		if (!is_array($existing)) {
+			$existing = null;
+		}
+
+		// Terms-only update when hosting already exists and fields were left blank.
+		if ($hosting_type === '' || $hosting_cost === '') {
+			if ($existing !== null) {
+				update_option('phpvitals_terms_accepted', $terms_accepted ? 1 : 0);
+
+				wp_send_json_success([
+					'message' => __('Settings saved successfully', 'php-vitals'),
+					'data' => $existing,
+					'terms_accepted' => $terms_accepted,
+					'hosting_type_label' => PHPVitals_Options::get_hosting_type_label((string) $existing['hosting_type']),
+					'hosting_cost_label' => PHPVitals_Options::get_hosting_cost_label((string) $existing['hosting_cost']),
+				]);
+
+				return;
+			}
+
+			wp_send_json_error(['message' => __('Hosting type and cost are required', 'php-vitals')]);
+
 			return;
 		}
 
-		$hosting_type = isset($_POST['hosting_type']) ? sanitize_text_field(wp_unslash($_POST['hosting_type'])) : '';
-		$hosting_cost = isset($_POST['hosting_cost']) ? sanitize_text_field(wp_unslash($_POST['hosting_cost'])) : '';
-		$accepted = isset($_POST['terms_accept']) ? sanitize_text_field(wp_unslash($_POST['terms_accept'])) : '';
+		$allowed_types = PHPVitals_Options::get_hosting_type_values();
+		$allowed_costs = PHPVitals_Options::get_hosting_cost_values();
 
-		if ($accepted === 'on') {
-			update_option('phpvitals_terms_accepted', 1);
-		} else {
-			update_option('phpvitals_terms_accepted', 0);
-		}
+		if (!in_array($hosting_type, $allowed_types, true) || !in_array($hosting_cost, $allowed_costs, true)) {
+			wp_send_json_error(['message' => __('Invalid hosting type or cost.', 'php-vitals')]);
 
-		if (empty($hosting_type) || empty($hosting_cost)) {
-			wp_send_json_error('Hosting type and cost are required');
 			return;
 		}
 
 		$hosting_info = [
 			'hosting_type' => $hosting_type,
 			'hosting_cost' => $hosting_cost,
-			'updated_at' => current_time('mysql')
+			'updated_at' => current_time('mysql'),
 		];
 
-		$hosting_result = update_option('phpvitals_hosting_info', json_encode($hosting_info));
-
-		if ($hosting_result === false) {
-			wp_send_json_error('Failed to save hosting information');
-		}
+		update_option('phpvitals_hosting_info', wp_json_encode($hosting_info));
+		update_option('phpvitals_terms_accepted', $terms_accepted ? 1 : 0);
 
 		wp_send_json_success([
-			'message' => 'Hosting information and terms acceptance saved successfully',
+			'message' => __('Hosting information and settings saved successfully', 'php-vitals'),
 			'data' => $hosting_info,
-			'terms_accepted' => $terms_accepted
+			'terms_accepted' => $terms_accepted,
+			'hosting_type_label' => PHPVitals_Options::get_hosting_type_label($hosting_type),
+			'hosting_cost_label' => PHPVitals_Options::get_hosting_cost_label($hosting_cost),
 		]);
 	}
-
-
 }

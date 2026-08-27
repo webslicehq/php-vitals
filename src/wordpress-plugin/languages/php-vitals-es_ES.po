@@ -1,0 +1,655 @@
+# Spanish translation for PHP Vitals.
+# Copyright (C) 2026 Webslice
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: PHP Vitals 1.6.1\n"
+"Report-Msgid-Bugs-To: https://phpvitals.com\n"
+"POT-Creation-Date: 2026-08-20 12:33+1200\n"
+"PO-Revision-Date: 2026-08-20 12:00+0000\n"
+"Last-Translator: Webslice <info@webslice.com>\n"
+"Language-Team: Spanish (Spain)\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: manual\n"
+
+#: includes/class-php-vitals-options.php:34
+msgid "Shared Hosting"
+msgstr "Alojamiento compartido"
+
+#: includes/class-php-vitals-options.php:35
+msgid "VPS/Dedicated"
+msgstr "VPS/Dedicado"
+
+#: includes/class-php-vitals-options.php:36
+msgid "Self-hosted"
+msgstr "Autohospedado"
+
+#: includes/class-php-vitals-options.php:37
+msgid "Other"
+msgstr "Otro"
+
+#: includes/class-php-vitals-options.php:44
+msgid "$ (Less than $10/month)"
+msgstr "$ (Menos de $10/mes)"
+
+#: includes/class-php-vitals-options.php:45
+msgid "$$ ($10 to $20/month)"
+msgstr "$$ ($10 a $20/mes)"
+
+#: includes/class-php-vitals-options.php:46
+msgid "$$$ ($20 to $50/month)"
+msgstr "$$$ ($20 a $50/mes)"
+
+#: includes/class-php-vitals-options.php:47
+msgid "$$$$ (More than $50/month)"
+msgstr "$$$$ (Más de $50/mes)"
+
+#. translators: %s: formatted monthly cost threshold, e.g. $10
+#: includes/class-php-vitals-options.php:143
+#, php-format
+msgid "$ (Less than %s/month)"
+msgstr "$ (Menos de %s/mes)"
+
+#: includes/class-php-vitals-options.php:147
+#, php-format
+msgid "$$ (%1$s to %2$s/month)"
+msgstr "$$ (%1$s a %2$s/mes)"
+
+#: includes/class-php-vitals-options.php:154
+#, php-format
+msgid "$$$ (%1$s to %2$s/month)"
+msgstr "$$$ (%1$s a %2$s/mes)"
+
+#. translators: %s: formatted monthly cost threshold, e.g. $50
+#: includes/class-php-vitals-options.php:160
+#, php-format
+msgid "$$$$ (More than %s/month)"
+msgstr "$$$$ (Más de %s/mes)"
+
+#: includes/class-php-vitals-ajax.php:31
+msgid "Insufficient permissions"
+msgstr "Permisos insuficientes"
+
+#: includes/class-php-vitals-ajax.php:91
+msgid "Failed to load tests from API"
+msgstr "No se pudieron cargar las pruebas desde la API"
+
+#: includes/class-php-vitals-ajax.php:118
+msgid "Test failed."
+msgstr "La prueba falló."
+
+#: includes/class-php-vitals-ajax.php:139
+msgid "Failed to get grades"
+msgstr "No se pudieron obtener las puntuaciones"
+
+#: includes/class-php-vitals-ajax.php:146
+msgid "Invalid grades response"
+msgstr "Respuesta de puntuaciones no válida"
+
+#: includes/class-php-vitals-ajax.php:194
+msgid "Failed to save benchmark results."
+msgstr "No se pudieron guardar los resultados de la prueba."
+
+#: includes/class-php-vitals-ajax.php:230
+msgid "Benchmark results saved successfully"
+msgstr "Resultados de la prueba guardados correctamente"
+
+#: includes/class-php-vitals-ajax.php:258
+msgid "Settings saved successfully"
+msgstr "Ajustes guardados correctamente"
+
+#: includes/class-php-vitals-ajax.php:268
+msgid "Hosting type and cost are required"
+msgstr "El tipo de alojamiento y el coste son obligatorios"
+
+#: includes/class-php-vitals-ajax.php:277
+msgid "Invalid hosting type or cost."
+msgstr "Tipo de alojamiento o coste no válido."
+
+#: includes/class-php-vitals-ajax.php:292
+msgid "Hosting information and settings saved successfully"
+msgstr "Información de alojamiento y ajustes guardados correctamente"
+
+#: admin/partials/php-vitals-admin-display.php:34
+msgid ""
+"Unable to load benchmark tests from phpvitals.com. Check your server can "
+"make outbound HTTPS requests, then reload this page."
+msgstr ""
+"No se pudieron cargar las pruebas desde phpvitals.com. Verifica que tu "
+"servidor pueda hacer solicitudes HTTPS salientes y vuelve a cargar esta "
+"página."
+
+#: admin/partials/php-vitals-admin-display.php:56
+msgid "PHP Vitals — Performance Test"
+msgstr "PHP Vitals — Prueba de rendimiento"
+
+#: admin/partials/php-vitals-admin-display.php:58
+msgid "Run PHP performance tests and see how your hosting compares."
+msgstr "Ejecuta pruebas de rendimiento de PHP y compara tu alojamiento."
+
+#: admin/partials/php-vitals-admin-display.php:66
+msgid "Run Benchmark"
+msgstr "Ejecutar prueba"
+
+#: admin/partials/php-vitals-admin-display.php:72
+#: admin/class-php-vitals-admin.php:121
+msgid "Running performance tests…"
+msgstr "Ejecutando pruebas de rendimiento…"
+
+#: admin/partials/php-vitals-admin-display.php:85
+msgid "Grade scale from A+ to F. The marker shows the exact rank."
+msgstr "Escala de puntuaciones de A+ a F. El marcador muestra la posición exacta."
+
+#: admin/partials/php-vitals-admin-display.php:92
+msgid "A+"
+msgstr "A+"
+
+#: admin/partials/php-vitals-admin-display.php:93
+msgid "F"
+msgstr "F"
+
+#: admin/partials/php-vitals-admin-display.php:105
+msgid "Compare your result"
+msgstr "Compara tu resultado"
+
+#: admin/partials/php-vitals-admin-display.php:109
+msgid "See how your grade stacks up on the public leaderboard."
+msgstr "Mira cómo se compara tu puntuación en la tabla pública."
+
+#: admin/partials/php-vitals-admin-display.php:117
+msgid "View leaderboard on phpvitals.com"
+msgstr "Ver tabla de posiciones en phpvitals.com"
+
+#: admin/partials/php-vitals-admin-display.php:125
+msgid "Get optimization ideas from an AI assistant"
+msgstr "Obtén ideas de optimización de un asistente de IA"
+
+#: admin/partials/php-vitals-admin-display.php:129
+msgid ""
+"We build a prompt containing your full benchmark results and server "
+"configuration."
+msgstr ""
+"Creamos una instrucción con tus resultados completos de la prueba y la "
+"configuración del servidor."
+
+#: admin/partials/php-vitals-admin-display.php:134
+msgid ""
+"Pick an assistant below. The prompt is copied to your clipboard and the chat "
+"opens in a new tab."
+msgstr ""
+"Elige un asistente abajo. La instrucción se copia al portapapeles y el chat se "
+"abre en una pestaña nueva."
+
+#: admin/partials/php-vitals-admin-display.php:138
+msgid "Paste it into the chat and send."
+msgstr "Pégalo en el chat y envíalo."
+
+#: admin/partials/php-vitals-admin-display.php:141
+msgid "Copy prompt and open AI tool"
+msgstr "Copiar instrucción y abrir herramienta de IA"
+
+#: admin/partials/php-vitals-admin-display.php:146
+msgid "ChatGPT"
+msgstr "ChatGPT"
+
+#: admin/partials/php-vitals-admin-display.php:152
+msgid "Claude"
+msgstr "Claude"
+
+#: admin/partials/php-vitals-admin-display.php:158
+msgid "Perplexity"
+msgstr "Perplexity"
+
+#: admin/partials/php-vitals-admin-display.php:172
+msgid "Gemini"
+msgstr "Gemini"
+
+#. translators: %s: "copy the prompt" button label
+#: admin/partials/php-vitals-admin-display.php:180
+#, php-format
+msgid "Or %s to use somewhere else."
+msgstr "O %s para usar en otro lugar."
+
+#: admin/partials/php-vitals-admin-display.php:181
+msgid "copy the prompt"
+msgstr "copiar la instrucción"
+
+#: admin/partials/php-vitals-admin-display.php:202
+msgid "Test name"
+msgstr "Nombre de la prueba"
+
+#: admin/partials/php-vitals-admin-display.php:203
+msgid "Time"
+msgstr "Tiempo"
+
+#: admin/partials/php-vitals-admin-display.php:204
+msgid "Op/ms"
+msgstr "Op/ms"
+
+#: admin/partials/php-vitals-admin-display.php:231
+#: admin/class-php-vitals-admin.php:101
+msgid "Benchmark history"
+msgstr "Historial de pruebas"
+
+#: admin/partials/php-vitals-admin-display.php:237
+#: admin/class-php-vitals-admin.php:117
+msgid "Date"
+msgstr "Fecha"
+
+#: admin/partials/php-vitals-admin-display.php:238
+#: admin/class-php-vitals-admin.php:118
+msgid "Total time"
+msgstr "Tiempo total"
+
+#: admin/partials/php-vitals-admin-display.php:239
+#: admin/class-php-vitals-admin.php:119
+msgid "Grade"
+msgstr "Puntuación"
+
+#: admin/partials/php-vitals-info.php:23 admin/class-php-vitals-admin.php:102
+msgid "Configuration"
+msgstr "Ajustes"
+
+#: admin/partials/php-vitals-info.php:25 admin/class-php-vitals-admin.php:104
+msgid "Share results on the leaderboard"
+msgstr "Compartir resultados en la tabla de posiciones"
+
+#: admin/partials/php-vitals-info.php:30 admin/class-php-vitals-admin.php:114
+msgid "Edit"
+msgstr "Editar"
+
+#: admin/partials/php-vitals-info.php:36
+msgid ""
+"Optional: help us compare your server with similar hosting setups on "
+"phpvitals.com."
+msgstr ""
+"Opcional: ayúdanos a comparar tu servidor con configuraciones de alojamiento "
+"similares en phpvitals.com."
+
+#: admin/partials/php-vitals-info.php:43
+msgid "Hosting information"
+msgstr "Información de alojamiento"
+
+#: admin/partials/php-vitals-info.php:44
+msgid ""
+"Tell us about your hosting so we can group your results with comparable "
+"servers."
+msgstr ""
+"Cuéntanos sobre tu alojamiento para agrupar tus resultados con servidores "
+"comparables."
+
+#: admin/partials/php-vitals-info.php:48
+msgid "What type of hosting do you use?"
+msgstr "¿Qué tipo de alojamiento utilizas?"
+
+#. translators: %s: currency code in uppercase
+#: admin/partials/php-vitals-info.php:65
+#, php-format
+msgid "What is your monthly hosting cost? (in %s)"
+msgstr "¿Cuál es tu coste mensual de alojamiento? (en %s)"
+
+#: admin/partials/php-vitals-info.php:84
+msgid "Privacy and sharing"
+msgstr "Privacidad y uso compartido"
+
+#: admin/partials/php-vitals-info.php:87
+msgid "You have accepted the Terms of Use and Privacy Policy."
+msgstr "Has aceptado los Términos de uso y la Política de privacidad."
+
+#: admin/partials/php-vitals-info.php:88
+msgid ""
+"Uncheck the box below to stop sharing your benchmark results with PHP Vitals."
+msgstr ""
+"Desmarca la casilla de abajo para dejar de compartir tus resultados con PHP "
+"Vitals."
+
+#. translators: %s: link to PHP Vitals website
+#: admin/partials/php-vitals-info.php:95
+#, php-format
+msgid ""
+"This plugin can connect to %s to compare your benchmark results with other "
+"servers. Sharing is optional."
+msgstr ""
+"Este plugin puede conectarse a %s para comparar tus resultados con "
+"otros servidores. Compartir es opcional."
+
+#: admin/partials/php-vitals-info.php:108
+msgid ""
+"When sharing is enabled, each benchmark run sends your results to PHP "
+"Vitals. No personal or site content data is collected."
+msgstr ""
+"Cuando el uso compartido está activado, cada prueba envía tus resultados a "
+"PHP Vitals. No se recopilan datos personales ni contenido del sitio."
+
+#. translators: 1: privacy policy link, 2: terms link
+#: admin/partials/php-vitals-info.php:114
+#, php-format
+msgid "Read the %1$s and %2$s before enabling sharing."
+msgstr "Lee la %1$s y los %2$s antes de activar el uso compartido."
+
+#: admin/partials/php-vitals-info.php:115
+msgid "Privacy Policy"
+msgstr "Política de privacidad"
+
+#: admin/partials/php-vitals-info.php:116
+msgid "Terms of Use"
+msgstr "Términos de uso"
+
+#: admin/partials/php-vitals-info.php:134
+msgid "Share my benchmark results with PHP Vitals"
+msgstr "Compartir mis resultados de rendimiento con PHP Vitals"
+
+#: admin/partials/php-vitals-info.php:141
+msgid "Update settings"
+msgstr "Actualizar ajustes"
+
+#: admin/partials/php-vitals-info.php:141
+msgid "Save settings"
+msgstr "Guardar ajustes"
+
+#: admin/partials/php-vitals-info.php:144
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: admin/partials/php-vitals-info.php:153 admin/class-php-vitals-admin.php:146
+msgid "PHP version"
+msgstr "Versión de PHP"
+
+#: admin/partials/php-vitals-info.php:157
+msgid "PHP memory limit"
+msgstr "Límite de memoria de PHP"
+
+#: admin/partials/php-vitals-info.php:161
+msgid "WordPress version"
+msgstr "Versión de WordPress"
+
+#: admin/partials/php-vitals-info.php:165
+msgid "Server software"
+msgstr "Software del servidor"
+
+#: admin/partials/php-vitals-info.php:166
+msgid "N/A"
+msgstr "N/D"
+
+#: admin/partials/php-vitals-info.php:169
+msgid "Server time"
+msgstr "Hora del servidor"
+
+#: admin/partials/php-vitals-info.php:173
+msgid "Plugin version"
+msgstr "Versión del plugin"
+
+#: admin/partials/php-vitals-info.php:180
+msgid "(Update)"
+msgstr "(Actualizar)"
+
+#: admin/partials/php-vitals-info.php:185
+msgid "Leaderboard sharing"
+msgstr "Uso compartido en la tabla de posiciones"
+
+#: admin/partials/php-vitals-info.php:189 admin/class-php-vitals-admin.php:109
+msgid "Enabled"
+msgstr "Activado"
+
+#: admin/partials/php-vitals-info.php:191 admin/class-php-vitals-admin.php:110
+msgid "Disabled"
+msgstr "Desactivado"
+
+#: admin/partials/php-vitals-info.php:198 admin/class-php-vitals-admin.php:111
+msgid "Hosting type"
+msgstr "Tipo de alojamiento"
+
+#. translators: %s: currency code in uppercase
+#: admin/partials/php-vitals-info.php:206
+#, php-format
+msgid "Monthly cost (%s)"
+msgstr "Coste mensual (%s)"
+
+#: admin/class-php-vitals-admin.php:96
+msgid "Information saved successfully!"
+msgstr "¡Información guardada correctamente!"
+
+#: admin/class-php-vitals-admin.php:97
+msgid "Failed to save information"
+msgstr "No se pudo guardar la información"
+
+#: admin/class-php-vitals-admin.php:98
+msgid "Please select both hosting type and cost"
+msgstr "Selecciona el tipo de alojamiento y el coste"
+
+#: admin/class-php-vitals-admin.php:99
+msgid ""
+"Stored locally on this site. New benchmark runs are also submitted to "
+"phpvitals.com."
+msgstr ""
+"Se almacena localmente en este sitio. Las nuevas pruebas de rendimiento "
+"también se envían a phpvitals.com."
+
+#: admin/class-php-vitals-admin.php:100
+msgid ""
+"Stored locally on this site. Enable leaderboard sharing above to also submit "
+"results to phpvitals.com."
+msgstr ""
+"Se almacena localmente en este sitio. Activa el uso compartido en la tabla "
+"de posiciones arriba para enviar también los resultados a phpvitals.com."
+
+#: admin/class-php-vitals-admin.php:103
+msgid "Your comparison settings"
+msgstr "Tus ajustes de comparación"
+
+#: admin/class-php-vitals-admin.php:105
+msgid "Status"
+msgstr "Estado"
+
+#: admin/class-php-vitals-admin.php:106
+msgid "Hosting info:"
+msgstr "Información de alojamiento:"
+
+#: admin/class-php-vitals-admin.php:107
+msgid "Configured"
+msgstr "Configurado"
+
+#: admin/class-php-vitals-admin.php:108
+msgid "Leaderboard sharing:"
+msgstr "Uso compartido en la tabla de posiciones:"
+
+#: admin/class-php-vitals-admin.php:112
+msgid "Monthly cost"
+msgstr "Coste mensual"
+
+#: admin/class-php-vitals-admin.php:113
+msgid "Edit hosting info"
+msgstr "Editar información de alojamiento"
+
+#: admin/class-php-vitals-admin.php:115
+msgid "Skipped"
+msgstr "Omitida"
+
+#: admin/class-php-vitals-admin.php:116
+msgid "Totals"
+msgstr "Totales"
+
+#: admin/class-php-vitals-admin.php:120
+msgid "Error: Invalid test data received"
+msgstr "Error: se recibieron datos de prueba no válidos"
+
+#. translators: 1: current test number, 2: total tests, 3: test name
+#: admin/class-php-vitals-admin.php:123
+#, php-format
+msgid "Running test %1$s/%2$s: %3$s"
+msgstr "Ejecutando prueba %1$s/%2$s: %3$s"
+
+#: admin/class-php-vitals-admin.php:124
+msgid "Unknown error"
+msgstr "Error desconocido"
+
+#. translators: %s: error message
+#: admin/class-php-vitals-admin.php:126
+#, php-format
+msgid "Error running benchmark: %s"
+msgstr "Error al ejecutar la prueba de rendimiento: %s"
+
+#: admin/class-php-vitals-admin.php:127
+msgid "Invalid grades data format"
+msgstr "Formato de datos de puntuaciones no válido"
+
+#: admin/class-php-vitals-admin.php:128
+msgid "Error getting grades"
+msgstr "Error al obtener las puntuaciones"
+
+#: admin/class-php-vitals-admin.php:129
+msgid "Failed to save benchmark results"
+msgstr "No se pudieron guardar los resultados de la prueba"
+
+#. translators: %s: error message
+#: admin/class-php-vitals-admin.php:131
+#, php-format
+msgid "Error saving benchmark results: %s"
+msgstr "Error al guardar los resultados de la prueba: %s"
+
+#. translators: %s: error message
+#: admin/class-php-vitals-admin.php:133
+#, php-format
+msgid "Error: %s"
+msgstr "Error: %s"
+
+#: admin/class-php-vitals-admin.php:134
+msgid "Prompt copied to clipboard."
+msgstr "Instrucción copiada al portapapeles."
+
+#: admin/class-php-vitals-admin.php:135
+msgid ""
+"Could not copy prompt. Check browser clipboard permissions and try again."
+msgstr ""
+"No se pudo copiar la instrucción. Verifica los permisos del portapapeles del "
+"navegador e inténtalo de nuevo."
+
+#. translators: 1: AI tool name, 2: keyboard shortcut
+#: admin/class-php-vitals-admin.php:137
+#, php-format
+msgid "Prompt copied. In %1$s, paste with %2$s."
+msgstr "Instrucción copiada. En %1$s, pega con %2$s."
+
+#. translators: 1: AI tool name, 2: keyboard shortcut
+#: admin/class-php-vitals-admin.php:139
+#, php-format
+msgid "Prompt ready for %1$s — paste with %2$s."
+msgstr "Instrucción lista para %1$s — pega con %2$s."
+
+#: admin/class-php-vitals-admin.php:140
+msgid "⌘V"
+msgstr "⌘V"
+
+#: admin/class-php-vitals-admin.php:141
+msgid "Ctrl+V"
+msgstr "Ctrl+V"
+
+#. translators: %s: benchmark grade, e.g. A+
+#: admin/class-php-vitals-admin.php:143
+#, php-format
+msgid "See how your %s stacks up on the public leaderboard."
+msgstr "Mira cómo se compara tu %s en la tabla pública."
+
+#: admin/class-php-vitals-admin.php:144
+msgid "Compared as"
+msgstr "Comparado como"
+
+#: admin/class-php-vitals-admin.php:145
+msgid "Not set"
+msgstr "Sin configurar"
+
+#. translators: %s: percentage of servers, e.g. 83%
+#: admin/class-php-vitals-admin.php:148
+#, php-format
+msgid "Your server is faster than %s of servers."
+msgstr "Tu servidor es más rápido que el %s de los servidores."
+
+#. translators: %s: percentage of servers, e.g. 83%
+#: admin/class-php-vitals-admin.php:150
+#, php-format
+msgid "Your server is slower than %s of servers."
+msgstr "Tu servidor es más lento que el %s de los servidores."
+
+#: admin/class-php-vitals-admin.php:151
+msgid "Dismiss this notice."
+msgstr "Descartar este aviso."
+
+#: admin/class-php-vitals-admin.php:160 admin/class-php-vitals-admin.php:161
+#: admin/class-php-vitals-admin.php:171
+msgid "PHP Vitals"
+msgstr "PHP Vitals"
+
+#: admin/class-php-vitals-admin.php:203
+msgid "Exceptional"
+msgstr "Excepcional"
+
+#: admin/class-php-vitals-admin.php:204 admin/class-php-vitals-admin.php:205
+msgid "Excellent"
+msgstr "Excelente"
+
+#: admin/class-php-vitals-admin.php:206 admin/class-php-vitals-admin.php:207
+#: admin/class-php-vitals-admin.php:208
+msgid "Good"
+msgstr "Bueno"
+
+#: admin/class-php-vitals-admin.php:209 admin/class-php-vitals-admin.php:210
+msgid "Average"
+msgstr "Promedio"
+
+#: admin/class-php-vitals-admin.php:211 admin/class-php-vitals-admin.php:212
+msgid "Below Average"
+msgstr "Por debajo del promedio"
+
+#: admin/class-php-vitals-admin.php:213 admin/class-php-vitals-admin.php:214
+msgid "Poor"
+msgstr "Deficiente"
+
+#: admin/class-php-vitals-admin.php:250
+msgid "You do not have permission to access this page."
+msgstr "No tienes permiso para acceder a esta página."
+
+#, php-format
+#~ msgid "Compare at %s, or analyze these results with any AI assistant:"
+#~ msgstr ""
+#~ "Compara en %s, o analiza estos resultados con cualquier asistente de IA:"
+
+#~ msgid "Copy prompt"
+#~ msgstr "Copiar prompt"
+
+#~ msgid "Open prompt in AI tool"
+#~ msgstr "Abrir prompt en herramienta de IA"
+
+#~ msgid "Preview prompt"
+#~ msgstr "Vista previa del prompt"
+
+#~ msgid "AI analysis prompt"
+#~ msgstr "Prompt de análisis con IA"
+
+#~ msgid "Download JSON report"
+#~ msgstr "Descargar informe JSON"
+
+#~ msgid "Could not copy prompt. Select the preview and copy manually."
+#~ msgstr ""
+#~ "No se pudo copiar el prompt. Selecciona la vista previa y cópialo "
+#~ "manualmente."
+
+#, php-format
+#~ msgid "Prompt copied. Paste it into %s if it is not pre-filled."
+#~ msgstr "Prompt copiado. Pégalo en %s si no aparece prellenado."
+
+#~ msgid "Failed to generate report."
+#~ msgstr "No se pudo generar el informe."
+
+#, php-format
+#~ msgid "See how your results compare at %s"
+#~ msgstr "Compara tus resultados en %s"
+
+#~ msgid "Server snapshot"
+#~ msgstr "Resumen del servidor"
+
+#~ msgid "Failed to save hosting information"
+#~ msgstr "No se pudo guardar la información de alojamiento"

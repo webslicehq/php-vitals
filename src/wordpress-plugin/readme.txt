@@ -2,10 +2,10 @@
 Contributors: webslicehq
 Plugin URI: https://phpvitals.com
 Tags: benchmark, speed, hosting, performance, php
-Requires at least: 6.2
-Tested up to: 6.8
-Requires PHP: 7.0
-Stable tag: 1.2.1
+Requires at least: 6.4
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.6.2
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,16 +60,22 @@ There are no MySQL or database benchmarks included.
 
 PHP Vitals suite of PHP performance benchmarking tests usually takes only 1-2 minutes to run. The tests give you live performance data.
 
-Each time you run PHP Vitals you’ll see a breakdown of individual test data and an overall grade (A+ to F). Test data is objective, for example the time taken for each test. Grades are based on the overall time taken. The subjective grading scale is likely to change over time (e.g. an A in 2025 is unlikely to still be an A in 2027).
+Each time you run PHP Vitals you’ll see a breakdown of individual test data and an overall grade (A+ to F). A visual grade scale shows where you sit on the scale, with a plain-language comparison such as “faster than X% of servers.” Test data is objective, for example the time taken for each test. Grades are based on the overall time taken. The subjective grading scale is likely to change over time (e.g. an A in 2025 is unlikely to still be an A in 2027).
 
-With the option to submit test results to the PHP Vitals leaderboard, you can let developers around the world see a summary of your results, and the hosting provider that it came from. Sharing is optional and no personal data is collected, shared or stored.
+Benchmark test names, categories, and iteration counts are fetched from phpvitals.com when you run a test; all test code executes locally on your server.
 
-PHP Vitals data is presented through a beautiful and responsive admin interface. Run and share tests on demand, and build up a history of performance grades over time.
+Every completed run is saved to a local benchmark history on your site (last 15 runs), whether or not you share results. Leaderboard sharing is optional: if enabled, completed benchmarks may also be submitted to phpvitals.com so developers can compare hosting performance worldwide. No personal data is collected.
+
+After each run, you can copy a detailed php.ini optimization prompt (benchmark results, PHP configuration, and slowest tests) and open ChatGPT, Claude, Perplexity, or Gemini in a new tab. Nothing is sent to any AI service automatically—you paste and send only what you choose.
+
+Optional hosting type and monthly cost settings help group your results with comparable servers on the leaderboard.
+
+PHP Vitals data is presented through a responsive admin interface under **Tools → PHP Vitals**.
 
 
 ## Usage on WordPress
 
-PHP Vitals is very straightforward. Install the plugin, open "PHP Vitals" from the main menu in your WordPress admin dashboard, and click “Run Benchmark”.
+PHP Vitals is very straightforward. Install the plugin, open **Tools → PHP Vitals** in your WordPress admin dashboard, and click “Run Benchmark”.
 
 
 == Installation ==
@@ -82,7 +88,10 @@ Q: Is PHP Vitals a free plugin?
 A: Yes, it’s 100% free.
 
 Q: Does PHP Vitals collect or report any of my personal data or website data?
-A: No personal data or information about your website content is collected or shared.
+A: No personal data or information about your website content is collected or shared by default. Benchmark history is stored locally on your site. If you enable leaderboard sharing, summary benchmark data is sent to phpvitals.com as described under External services.
+
+Q: Does PHP Vitals send my benchmark data to an AI service?
+A: No. After a run, the plugin can copy an optimization prompt to your clipboard and open ChatGPT, Claude, Perplexity, or Gemini in a new tab. You choose whether to paste and send it. Nothing is sent to phpvitals.com or any AI provider unless you do that yourself.
 
 Q: Why does PHP performance matter for WordPress?
 A: WordPress is a PHP-based CMS, so WordPress performance (e.g. how fast your website loads for visitors) depends on PHP performance (i.e. how fast your hosting provider or your server runs PHP).
@@ -93,6 +102,23 @@ A: We’re Webslice, a hosting company that loves LAMP stack and PHP development
 We have a couple of sister companies with the same owners and team—SiteHost and MyHost.
 
 == Changelog ==
+= 1.6.2 =
+* Updated AI advisor prompt from phpvitals.com
+
+= 1.6.1 =
+* UI fixes
+* Tested up to WordPress 7.1
+* Update readme
+* Bundled Spanish (es_ES) translations
+
+= 1.6.0 =
+* Fix Save settings being clipped on short screens
+* Keep the View leaderboard button inside its card
+* Local benchmarks with remote tests/grades; optional leaderboard sharing
+* AJAX hardening, history, translations
+* Admin UI: grade scale, logo, viewport-fit tables, faster/slower compare
+* AI assistant panel: copy a php.ini optimization prompt and open ChatGPT, Claude, Perplexity, or Gemini
+
 = 1.2.1 =
 * Adjust styles
 
@@ -127,6 +153,15 @@ We have a couple of sister companies with the same owners and team—SiteHost an
 * Initial relase
 
 == Upgrade Notice ==
+= 1.6.2 =
+AI prompt updated from phpvitals.com
+
+= 1.6.1 =
+Tested with WordPress 7.1. Readme updated for v1.6 features.
+
+= 1.6.0 =
+Fixes admin layout overflow on short and narrow screens. Local benchmarks with API metadata, optional leaderboard sharing, local history, grade comparisons, and an AI assistant panel for php.ini optimization prompts.
+
 = 1.2.0 =
 This release uses a dynamic grading system comparing your time to other servers around the world. It adjusts the hashing and crypt tests. It also moves PHP Vitals to the Tools menu in the WP Dashboard.
 
@@ -138,8 +173,22 @@ This release includes minor fixes to data sent to leaderboard and database query
 
 == External services ==
 
-This plugin connects to [PHP Vitals](https://phpvitals.com) to compare the user's benchmark test results (This is an optional service).
+This plugin connects to [PHP Vitals](https://phpvitals.com) for:
 
-If the "Compare my Results" option is active, each time the user runs the Benchmark Test their results will be shared with PHP Vitals.
+* Benchmark test metadata (names, categories, iteration counts) from `/api/tests` — test code runs locally in the plugin
+* Grade thresholds from `/api/grades`
+* Hosting type/cost labels from `/api/options`
+* AI advisor prompt template from `/api/advisor-prompt` (fallback bundled in the plugin if unreachable)
+* Optional leaderboard submission to `/api/benchmark` when sharing is enabled
+
+When leaderboard sharing is enabled, each completed benchmark may submit:
+
+* Overall run time and grade
+* PHP and WordPress versions
+* Server software and PHP memory limit
+* Hosting type and monthly cost (if configured)
+* Per-test timing output from the run
+
+No personal account data or site content is collected.
 
 This service is provided by PHP Vitals: [Privacy Policy](https://phpvitals.com/privacy-policy), [Terms of Use](https://phpvitals.com/terms)
