@@ -5,7 +5,7 @@ Tags: benchmark, speed, hosting, performance, php
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,9 @@ A: We’re Webslice, a hosting company that loves LAMP stack and PHP development
 We have a couple of sister companies with the same owners and team—SiteHost and MyHost.
 
 == Changelog ==
+= 1.6.3 =
+* AI advisor fallback prompt aligned with phpvitals.com
+
 = 1.6.2 =
 * Updated AI advisor prompt from phpvitals.com
 
@@ -153,6 +156,9 @@ We have a couple of sister companies with the same owners and team—SiteHost an
 * Initial relase
 
 == Upgrade Notice ==
+= 1.6.3 =
+AI advisor fallback prompt updated
+
 = 1.6.2 =
 AI prompt updated from phpvitals.com
 

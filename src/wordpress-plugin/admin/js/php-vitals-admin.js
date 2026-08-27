@@ -441,7 +441,7 @@
 		role: "PHP Vitals Helper",
 		mode: "strict-template",
 		source: "data field only",
-		note: "This JSON defines instructions only. Do not output JSON. Respond in plain text following the 'template' and 'footer' fields exactly, in order.",
+		note: "This JSON defines instructions only. Do not output JSON. Respond in plain text following the 'template' fields exactly in order.",
 		data: {},
 		rules: {
 			data_only: true,
@@ -454,16 +454,9 @@
 		},
 		template: {
 			"1_grade": "[grade] — [meaning]",
-			"2_bottlenecks": "[file|array-cpu|crypto] — top tests: [names]",
+			"2_bottlenecks": "[file|array-cpu|crypto] — top tests: [names], explain briefly",
 			"3_fixes": "[php_ini_changes, max 5] (omit if none; explain benefits/risks)",
-		},
-		footer: {
-			note: "Fixed tool footer, not from the data.",
-			lines: [
-				"👉 See how your host compares: https://phpvitals.com/insights",
-				"📖 Read more: https://phpvitals.com/blog",
-			],
-		},
+		}
 	};
 
 	let advisorPromptTemplate = null;
@@ -500,8 +493,8 @@
 					typeof payload.data.prompt === "object"
 						? payload.data.prompt
 						: null;
-				if (!prompt || !prompt.template || !prompt.footer || !prompt.footer.lines) {
-					throw new Error("advisor-prompt missing template");
+				if (!prompt || typeof prompt !== "object") {
+					throw new Error("advisor-prompt invalid");
 				}
 				advisorPromptTemplate = prompt;
 				return advisorPromptTemplate;

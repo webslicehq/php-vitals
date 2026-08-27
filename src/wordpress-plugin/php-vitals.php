@@ -4,7 +4,7 @@
  * Plugin Name: PHP Vitals
  * Plugin URI: https://phpvitals.com
  * Description: Benchmark your PHP performance, identify potential areas for optimization and see how your hosting ranks.
- * Version: 1.6.2
+ * Version: 1.6.3
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: Webslice
@@ -19,8 +19,8 @@ if (!defined("WPINC")) {
 	exit();
 }
 
-define("PHPVITALS_VERSION", "1.6.2");
-define("PHPVITALS_DB_VERSION", "1.6.2");
+define("PHPVITALS_VERSION", "1.6.3");
+define("PHPVITALS_DB_VERSION", "1.6.3");
 define("PHPVITALS_PLUGIN_DIR", plugin_dir_path(__FILE__));
 define("PHPVITALS_PLUGIN_URL", plugin_dir_url(__FILE__));
 define("PHPVITALS_PLUGIN_BASENAME", plugin_basename(__FILE__));
